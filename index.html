@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roofnord · Erhvervsaftaler til rengøringsvirksomheder i Danmark</title>
+  <meta name="description" content="Vi driver et professionelt outbound-system, der booker kvalificerede erhvervsmøder direkte ind i din kalender. Én rengøringsvirksomhed per region. Start med én måned." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: { 500: '#FF6200', 600: '#E55800' },
+            navy:   { 900: '#0A2540', 800: '#112A4A', 700: '#1A3560' },
+            green:  { 600: '#06402b' },
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+
+    .btn-primary {
+      background: #FF6200; color: #fff; font-weight: 700;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: #E55800; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,98,0,0.35); }
+
+    .hero-bg {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,244,248,0.90) 100%),
+        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=70')
+        center / cover no-repeat;
+    }
+
+    .card-lift { transition: transform 0.2s, box-shadow 0.2s; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,37,64,0.10); }
+
+    .ticker-wrap { overflow: hidden; background: #FF6200; padding: 13px 0; }
+    .ticker-track { display: flex; width: max-content; animation: tick 26s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item { display: flex; align-items: center; gap: 10px; white-space: nowrap; padding: 0 36px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.88); }
+    .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.35); flex-shrink: 0; }
+    @keyframes tick { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.67rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #FF6200; margin-bottom: 14px;
+    }
+    .section-label::before { content: ''; width: 18px; height: 2px; background: #FF6200; flex-shrink: 0; }
+
+    .step-connector { position: relative; }
+    .step-connector::before {
+      content: ''; position: absolute; left: 22px; top: 48px; bottom: -20px;
+      width: 2px; background: linear-gradient(to bottom, #FF6200, #e5e7eb);
+    }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    #mobile-menu { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(10,37,64,0.97); flex-direction: column; align-items: center; justify-content: center; }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a { font-size: 1.3rem; font-weight: 700; color: #fff; text-decoration: none; padding: 18px 40px; width: 100%; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    #mobile-menu a:hover { background: rgba(255,255,255,0.04); }
+    #mobile-menu .m-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 1.6rem; }
+    #mobile-menu .m-cta { margin-top: 20px; background: #FF6200; border-radius: 10px; width: auto; min-width: 210px; font-size: 1rem; border-bottom: none; padding: 14px 32px; }
+
+    @media (max-width: 640px) {
+      .hero-inbox { display: none; }
+      .stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-navy-900">
+
+<!-- MOBILMENU -->
+<div id="mobile-menu">
+  <button class="m-close" id="menu-close">✕</button>
+  <div style="margin-bottom:24px;">
+    <img src="Roofnord%20(9).png" alt="Roofnord" style="height:32px; width:auto; filter:brightness(0) invert(1);">
+  </div>
+  <a href="#how-it-works">Sådan fungerer det</a>
+  <a href="#different">Hvad gør os anderledes</a>
+  <a href="#fit">Hvem er det til</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc6MGglDlghLkUXQLG9yy1JCVv859yqtMRNYiiT2f-I9OHcSg/viewform?usp=dialog" target="_blank" rel="noopener" class="m-cta">Få gratis Loom Audit</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/92 border-b border-gray-100" style="backdrop-filter:blur(12px); box-shadow:0 1px 16px rgba(10,37,64,0.06);">
+  <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-6">
+    <a href="#" class="flex-shrink-0 flex items-center">
+      <img src="Roofnord%20(9).png" alt="Roofnord" style="height:30px; width:auto; display:block;">
+    </a>
+    <div class="hidden lg:flex items-center gap-1">
+      <a href="#how-it-works" class="text-sm font-medium text-gray-600 hover:text-navy-900 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors">Sådan fungerer det</a>
+      <a href="#different"    class="text-sm font-medium text-gray-600 hover:text-navy-900 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors">Hvad gør os anderledes</a>
+      <a href="#fit"          class="text-sm font-medium text-gray-600 hover:text-navy-900 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors">Hvem er det til</a>
+    </div>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSc6MGglDlghLkUXQLG9yy1JCVv859yqtMRNYiiT2f-I9OHcSg/viewform?usp=dialog" target="_blank" rel="noopener" class="btn-primary text-sm px-5 py-2.5 rounded-lg hidden lg:inline-flex items-center gap-2 flex-shrink-0">
+      Få gratis Loom Audit
+      <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button id="menu-open" class="lg:hidden p-2 rounded-lg hover:bg-gray-50 transition-colors" aria-label="Åbn menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 7H21M3 12H21M3 17H21" stroke="#0A2540" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="pt-24 pb-0 hero-bg overflow-hidden">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-14 items-center pt-12 pb-16">
+
+      <!-- Venstre: Tekst -->
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-5 px-3 py-1.5 rounded-full" style="background:rgba(255,98,0,0.08); color:#FF6200;">Danmark · Erhvervsaftaler inden for rengøring</div>
+        <h1 class="text-4xl sm:text-5xl font-black leading-tight tracking-tight mb-5" style="color:#0A2540; letter-spacing:-0.03em;">
+          Vi booker erhvervsmøder<br>
+          til din<br>
+          <span style="color:#FF6200;">rengøringsvirksomhed.</span>
+        </h1>
+        <p class="text-lg text-gray-600 leading-relaxed mb-8 max-w-lg">
+          Du ved allerede, at erhvervsaftaler er mere stabile. Problemet er at finde tid og et system til at vinde dem. Vi håndterer hele outbound-processen: research, kontakt, opfølgning og booking, så kvalificerede møder lander direkte i din kalender.
+        </p>
+
+        <!-- Micro-stats -->
+        <div class="flex flex-wrap gap-6 mb-9">
+          <div>
+            <div class="text-2xl font-black" style="color:#FF6200;">1:1</div>
+            <div class="text-xs text-gray-500 font-medium mt-0.5">Eksklusiv per region</div>
+          </div>
+          <div class="w-px bg-gray-200 stat-divider"></div>
+          <div>
+            <div class="text-2xl font-black" style="color:#0A2540;">Måned 1</div>
+            <div class="text-xs text-gray-500 font-medium mt-0.5">Prøv uden lang binding</div>
+          </div>
+          <div class="w-px bg-gray-200 stat-divider"></div>
+          <div>
+            <div class="text-2xl font-black" style="color:#0A2540;">100%</div>
+            <div class="text-xs text-gray-500 font-medium mt-0.5">Håndteret for dig</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#contact" class="btn-primary px-8 py-4 rounded-xl text-base font-bold inline-flex items-center justify-center gap-2.5">
+            Start med én måned
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4L13 8L9 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how-it-works" class="px-8 py-4 rounded-xl text-base font-semibold text-navy-900 border border-gray-200 bg-white hover:bg-gray-50 transition-colors inline-flex items-center justify-center gap-2">
+            Se hvordan det fungerer
+          </a>
+        </div>
+        <p class="text-xs text-gray-400 mt-4">Privat sektor · Danmark · Kun B2B-aftaler</p>
+      </div>
+
+      <!-- Højre: Kalender / Indbakke mock -->
+      <div class="relative hero-inbox">
+        <div class="bg-white rounded-2xl overflow-hidden" style="box-shadow: 0 20px 60px rgba(10,37,64,0.14); border: 1px solid #e5e7eb;">
+
+          <!-- Vindues-chrome -->
+          <div class="bg-gray-50 border-b border-gray-200 px-5 py-3.5 flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-300"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-300"></div>
+            <div class="w-3 h-3 rounded-full bg-green-300"></div>
+            <div class="ml-3 flex-1 bg-white rounded-md px-3 py-1.5 text-xs text-gray-400 border border-gray-200">Kalender · Booket møder</div>
+          </div>
+
+          <!-- Møderækker -->
+          <div class="divide-y divide-gray-50">
+            <div class="px-5 py-4 flex items-start gap-3.5" style="background:rgba(255,98,0,0.04);">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-bold" style="background:#0A2540;">MH</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <span class="text-sm font-semibold text-gray-900">Mads Hansen · Facilities Manager</span>
+                  <span class="text-xs text-gray-400 flex-shrink-0">10:42</span>
+                </div>
+                <div class="text-xs font-medium text-gray-700 mb-0.5">Re: Rengøringsaftale, Kontorpark København</div>
+                <div class="text-xs text-gray-500">Torsdag kl. 13.00 passer perfekt. Sender kalenderinvitation...</div>
+              </div>
+              <span class="inline-block w-2 h-2 rounded-full flex-shrink-0 mt-1" style="background:#FF6200;"></span>
+            </div>
+
+            <div class="px-5 py-4 flex items-start gap-3.5 bg-white">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-bold" style="background:#112A4A;">LN</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <span class="text-sm font-semibold text-gray-900">Lene Nielsen · Direktør</span>
+                  <span class="text-xs text-gray-400 flex-shrink-0">I går</span>
+                </div>
+                <div class="text-xs font-medium text-gray-700 mb-0.5">Interesseret i tilbud på daglig erhvervsrengøring</div>
+                <div class="text-xs text-gray-500">Vi har en bygning på 1.400 m² i Aarhus...</div>
+              </div>
+            </div>
+
+            <div class="px-5 py-4 flex items-start gap-3.5 bg-white">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-bold" style="background:#1A3560;">TK</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <span class="text-sm font-semibold text-gray-900">Thomas Kristensen · Ejendomsadm.</span>
+                  <span class="text-xs text-gray-400 flex-shrink-0">Man</span>
+                </div>
+                <div class="text-xs font-medium text-gray-700 mb-0.5">Møde booket · Business Park Odense</div>
+                <div class="text-xs text-gray-500">Glæder mig til fredag kl. 9. Ring hvis du har...</div>
+              </div>
+            </div>
+
+            <!-- Statistikstribe -->
+            <div class="px-5 py-4 bg-gray-50 grid grid-cols-3 gap-4 text-center">
+              <div><div class="text-lg font-black" style="color:#FF6200;">3</div><div class="text-xs text-gray-500">Møder denne uge</div></div>
+              <div><div class="text-lg font-black" style="color:#0A2540;">52</div><div class="text-xs text-gray-500">Virksomheder kontaktet</div></div>
+              <div><div class="text-lg font-black" style="color:#0A2540;">B2B</div><div class="text-xs text-gray-500">Kun privat sektor</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Svævende badges -->
+        <div class="absolute -top-4 -right-4 bg-white rounded-xl px-4 py-3 hidden xl:flex items-center gap-3" style="box-shadow:0 8px 24px rgba(10,37,64,0.12); border:1px solid #e5e7eb;">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(255,98,0,0.1);">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#FF6200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-gray-900">100% Håndteret for dig</div>
+            <div class="text-xs text-gray-400">Du møder op. Vi booker.</div>
+          </div>
+        </div>
+
+        <div class="absolute -bottom-4 -left-4 bg-white rounded-xl px-4 py-3 hidden xl:flex items-center gap-3" style="box-shadow:0 8px 24px rgba(10,37,64,0.12); border:1px solid #e5e7eb;">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(10,37,64,0.07);">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#0A2540" stroke-width="1.5"/><path d="M8 5V8.5L10 10" stroke="#0A2540" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-gray-900">Kvalitet frem for kvantitet</div>
+            <div class="text-xs text-gray-400">De rigtige virksomheder. De rigtige mennesker.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bølge -->
+  <div class="w-full overflow-hidden leading-none" style="height:52px; margin-top:12px;">
+    <svg viewBox="0 0 1440 52" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:52px;">
+      <path d="M0 26C240 52 480 0 720 26C960 52 1200 0 1440 26V52H0V26Z" fill="#FF6200"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Én rengøringsvirksomhed per region</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Møder booket direkte i din kalender</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Start med én måned uden lang binding</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kvalitet frem for kvantitet · Kun B2B</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Erhvervsaftaler · Danmark</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Én rengøringsvirksomhed per region</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Møder booket direkte i din kalender</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Start med én måned uden lang binding</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kvalitet frem for kvantitet · Kun B2B</span><span class="ticker-dot"></span>
+    <span class="ticker-item"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/><path d="M4 7L6 9L10 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Erhvervsaftaler · Danmark</span><span class="ticker-dot"></span>
+  </div>
+</div>
+
+
+<!-- PROBLEMET -->
+<section class="py-20" style="background:#F8F9FA;">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="text-center mb-12 fade-in">
+      <div class="section-label justify-center">Situationen</div>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight" style="color:#0A2540; letter-spacing:-0.02em;">Privatrengøring er et loft.<br>Erhvervsaftaler er vejen ud.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5 mb-10">
+      <div class="bg-white rounded-2xl p-7 fade-in delay-1" style="border:1px solid #e5e7eb;">
+        <div class="text-xs font-black uppercase tracking-wider mb-4" style="color:#a16207;">Privatrengøring</div>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>Kunder forhandler hårdt på prisen og opsiger med kort varsel</li>
+          <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>Ustabilt volumen, tynde marginer og uforudsigelig indkomst</li>
+          <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>Vækst er svær. Virksomheden kører i ring med de samme udfordringer</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-2xl p-7 fade-in delay-2" style="border:1px solid #b7d9cb;">
+        <div class="text-xs font-black uppercase tracking-wider mb-4" style="color:#06402b;">Erhvervsaftaler</div>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#06402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stabile løbende aftaler med forudsigelig månedlig indkomst</li>
+          <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#06402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pålidelig betaling, fast service og professionelle relationer</li>
+          <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#06402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Et reelt fundament for vækst. Én aftale ad gangen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-7 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left fade-in" style="border:1px solid #e5e7eb;">
+      <p class="text-gray-700 font-medium text-sm leading-relaxed flex-1">De fleste ejere ved det allerede. Det reelle problem er at mangle tid, system og en naturlig måde at kontakte virksomheder på konsekvent. Det er præcis det, Roofnord er bygget til at løse.</p>
+      <a href="#contact" class="btn-primary px-6 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap flex-shrink-0">
+        Lad os løse det
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SÅDAN FUNGERER DET -->
+<section id="how-it-works" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="rounded-2xl overflow-hidden mb-12 relative fade-in" style="height:200px;">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80" alt="Professionel forretningsproces" class="w-full h-full object-cover" style="object-position:center 40%;" loading="lazy" />
+      <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(10,37,64,0.88) 0%, rgba(10,37,64,0.42) 60%, rgba(10,37,64,0.12) 100%);"></div>
+      <div class="absolute inset-0 flex flex-col justify-center p-10">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3 px-3 py-1.5 rounded-full w-fit" style="background:rgba(255,98,0,0.22); color:#FF6200;">Processen</div>
+        <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight" style="letter-spacing:-0.02em;">Fire trin. Vi håndterer dem alle.</h2>
+      </div>
+    </div>
+
+    <p class="text-lg text-gray-500 text-center max-w-xl mx-auto mb-12 fade-in">Du fokuserer på at drive din virksomhed. Vi arbejder konsekvent på at fylde din kalender med kvalificerede erhvervsmøder.</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <div class="card-lift bg-white rounded-2xl p-7 relative overflow-hidden fade-in delay-1" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.05);">
+        <div class="absolute top-0 right-0 w-24 h-24 rounded-full opacity-5" style="background:#FF6200; transform:translate(30%,-30%);"></div>
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 text-white font-black text-lg" style="background:#FF6200;">1</div>
+        <h3 class="text-base font-bold mb-2" style="color:#0A2540;">Research</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Vi identificerer private virksomheder i din region, der realistisk har brug for løbende rengøring. Kontorer, fabrikker, butikker og ejendomsselskaber. Ikke tilfældigt. Relevant.</p>
+      </div>
+
+      <div class="card-lift bg-white rounded-2xl p-7 relative overflow-hidden fade-in delay-2" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.05);">
+        <div class="absolute top-0 right-0 w-24 h-24 rounded-full opacity-5" style="background:#0A2540; transform:translate(30%,-30%);"></div>
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 text-white font-black text-lg" style="background:#0A2540;">2</div>
+        <h3 class="text-base font-bold mb-2" style="color:#0A2540;">Kontakt</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Gennemtænkt, personlig første kontakt. Ikke massemail. Vi skriver og sender som en forlængelse af din virksomhed. Professionelt, researchet og specifikt.</p>
+      </div>
+
+      <div class="card-lift bg-white rounded-2xl p-7 relative overflow-hidden fade-in delay-3" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.05);">
+        <div class="absolute top-0 right-0 w-24 h-24 rounded-full opacity-5" style="background:#FF6200; transform:translate(30%,-30%);"></div>
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 text-white font-black text-lg" style="background:#FF6200;">3</div>
+        <h3 class="text-base font-bold mb-2" style="color:#0A2540;">Kvalificering</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Vi håndterer alle svar og opfølgninger. Vi filtrerer for reel interesse og går kun videre, når muligheden er ægte. Du hører ikke støj.</p>
+      </div>
+
+      <div class="card-lift bg-white rounded-2xl p-7 relative overflow-hidden fade-in" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.05);">
+        <div class="absolute top-0 right-0 w-24 h-24 rounded-full opacity-5" style="background:#0A2540; transform:translate(30%,-30%);"></div>
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 text-white font-black text-lg" style="background:#0A2540;">4</div>
+        <h3 class="text-base font-bold mb-2" style="color:#0A2540;">Møde booket</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Kvalificerede muligheder lander i din kalender. Du møder op. Kontakten ved allerede, hvem du er. Din opgave er at lukke aftalen.</p>
+      </div>
+
+    </div>
+
+    <!-- Resultatbanner -->
+    <div class="mt-8 rounded-2xl p-7 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left fade-in" style="background:#0A2540;">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 mx-auto sm:mx-0" style="background:#FF6200;">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 2L13.5 8.5H21L15 12.5L17.5 19L11 15L4.5 19L7 12.5L1 8.5H8.5L11 2Z" fill="white"/></svg>
+      </div>
+      <div>
+        <div class="text-white font-bold text-base">Vi sender en enkel månedlig oversigt over al aktivitet og resultater.</div>
+        <div class="text-gray-400 text-sm mt-1">Fuld gennemsigtighed, hver måned. Du ved altid, hvad der sker.</div>
+      </div>
+      <div class="flex-shrink-0 sm:ml-auto">
+        <a href="#contact" class="btn-primary px-6 py-3 rounded-xl text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap">
+          Start med én måned
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- HVAD GØR OS ANDERLEDES -->
+<section id="different" class="py-20" style="background:#F8F9FA;">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="text-center mb-12 fade-in">
+      <div class="section-label justify-center">Vores tilgang</div>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight" style="color:#0A2540; letter-spacing:-0.02em;">Kvalitet slår kvantitet. Hver gang.</h2>
+      <p class="text-lg text-gray-500 mt-4 max-w-xl mx-auto">I Danmark, særligt inden for rengøring, overpræsterer en gennemtænkt og researchet tilgang konsekvent sammenlignet med generisk, høj-volumen outreach.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+
+      <div class="bg-white rounded-2xl p-7 fade-in delay-1" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.04);">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 flex-shrink-0" style="background:rgba(255,98,0,0.1);">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 2L13.5 8.5H21L15 12.5L17.5 19L11 15L4.5 19L7 12.5L1 8.5H8.5L11 2Z" fill="#FF6200"/></svg>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2">Én virksomhed per region</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Vi arbejder med præcis én rengøringsvirksomhed per region. Dine konkurrenter er ikke vores kunder i dit område. Fuldt fokus på dine resultater.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 fade-in delay-2" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.04);">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 flex-shrink-0" style="background:rgba(10,37,64,0.07);">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#0A2540" stroke-width="1.8"/><path d="M8 11h6M11 8v6" stroke="#0A2540" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2">Start med én måned</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Ingen lang binding, inden du har set, hvordan vi arbejder. Vi prøver det af i den første måned, gennemgår resultaterne åbent og beslutter derefter, om vi fortsætter.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 fade-in delay-3" style="border:1px solid #e5e7eb; box-shadow:0 4px 16px rgba(10,37,64,0.04);">
+        <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 flex-shrink-0" style="background:rgba(255,98,0,0.1);">
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M4 11h14M12 5l6 6-6 6" stroke="#FF6200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="font-bold text-gray-900 mb-2">Vi lover ikke et tal</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">Resultaterne afhænger af din region, dine priser og din evne til at lukke aftaler. Den, der garanterer et eksakt antal møder, er ikke ærlig med dig.</p>
+      </div>
+
+    </div>
+
+    <!-- Sammenligningstavle -->
+    <div class="bg-white rounded-2xl overflow-hidden fade-in" style="border:1px solid #e5e7eb;">
+      <div class="grid sm:grid-cols-2">
+        <div class="p-7 border-b sm:border-b-0 sm:border-r border-gray-100">
+          <div class="text-xs font-black uppercase tracking-wider mb-5" style="color:#b91c1c;">Generisk høj-volumen tilgang</div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>Kontakt hundredvis af virksomheder og håb på det bedste</li>
+            <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>Generiske skabeloner uden research i, hvem du kontakter</li>
+            <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round"/></svg>Lange kontrakter, inden du har set et eneste resultat</li>
+          </ul>
+        </div>
+        <div class="p-7" style="background:rgba(6,64,43,0.03);">
+          <div class="text-xs font-black uppercase tracking-wider mb-5" style="color:#06402b;">Roofnord-tilgangen</div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#06402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gennemtænkt, researchet outreach til de rigtige virksomheder</li>
+            <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#06402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Personlige samtaler med reelle beslutningstagere</li>
+            <li class="flex items-start gap-3 text-sm text-gray-600"><svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#06402b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Én måneds prøveperiode uden lang binding fra start</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- HVEM ER DET TIL -->
+<section id="fit" class="py-20 bg-white">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="text-center mb-12 fade-in">
+      <div class="section-label justify-center">Målgruppe</div>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight" style="color:#0A2540; letter-spacing:-0.02em;">Hvem er det til</h2>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden relative fade-in">
+      <!-- Baggrundsbillede -->
+      <div class="absolute inset-0" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80'); background-size:cover; background-position:center 30%;"></div>
+      <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(10,37,64,0.93) 0%, rgba(10,37,64,0.70) 55%, rgba(10,37,64,0.28) 100%);"></div>
+
+      <div class="relative z-10 grid sm:grid-cols-2 gap-10 p-10">
+        <div>
+          <div class="text-xs font-black uppercase tracking-wider mb-5" style="color:#86efac;">Rigtig match: ejere der...</div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.82);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(74,222,128,0.14)"/><path d="M5 9L7.5 11.5L13 6" stroke="#86efac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Har mellem 2 og 10 ansatte</li>
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.82);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(74,222,128,0.14)"/><path d="M5 9L7.5 11.5L13 6" stroke="#86efac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ønsker mere stabile erhvervsaftaler</li>
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.82);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(74,222,128,0.14)"/><path d="M5 9L7.5 11.5L13 6" stroke="#86efac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Er trætte af uforudsigelig privatrengøring</li>
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.82);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(74,222,128,0.14)"/><path d="M5 9L7.5 11.5L13 6" stroke="#86efac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sætter pris på klar kommunikation og realistiske forventninger</li>
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.82);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(74,222,128,0.14)"/><path d="M5 9L7.5 11.5L13 6" stroke="#86efac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Møder professionelt op, når møderne er booket</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-black uppercase tracking-wider mb-5" style="color:rgba(255,255,255,0.38);">Ikke det rigtige match: virksomheder der...</div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.48);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.04)"/><path d="M6 6L12 12M12 6L6 12" stroke="rgba(255,255,255,0.32)" stroke-width="1.8" stroke-linecap="round"/></svg>Forventer garanterede resultater uden at gøre en indsats selv</li>
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.48);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.04)"/><path d="M6 6L12 12M12 6L6 12" stroke="rgba(255,255,255,0.32)" stroke-width="1.8" stroke-linecap="round"/></svg>Kun leder efter den billigste løsning</li>
+            <li class="flex items-start gap-3 text-sm" style="color:rgba(255,255,255,0.48);"><svg class="flex-shrink-0 mt-0.5" width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="rgba(255,255,255,0.04)"/><path d="M6 6L12 12M12 6L6 12" stroke="rgba(255,255,255,0.32)" stroke-width="1.8" stroke-linecap="round"/></svg>Ikke kan forpligte sig til en professionel proces</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- AFSLUTTENDE CTA -->
+<section id="contact" class="py-24" style="background:#0A2540;">
+  <div class="max-w-3xl mx-auto px-5 text-center">
+
+    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-6 px-3 py-1.5 rounded-full" style="background:rgba(255,98,0,0.15); color:#FF6200;">Gratis · Personlig · Ingen forpligtelse</div>
+
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-6 tracking-tight leading-tight" style="letter-spacing:-0.03em;">
+      Få din gratis<br>
+      <span style="color:#FF6200;">Loom Audit</span>
+    </h2>
+
+    <p class="text-lg text-gray-400 mb-3 max-w-xl mx-auto leading-relaxed">
+      Udfyld formularen, og vi sender dig en personlig 5-minutters Loom-video, der viser præcis, hvordan vi ville eksekvere dette system for din virksomhed. Din region, din kapacitet, dine kundetyper.
+    </p>
+    <p class="text-sm text-gray-500 mb-10 max-w-lg mx-auto">Ikke et salgsmøde. Ikke en demo. En reel, specifik analyse af din situation, sendt til din indbakke inden for 24 timer.</p>
+
+    <!-- CTA-kort -->
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-8 mb-8 text-left">
+
+      <!-- Hvad sker der næste -->
+      <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-5">Hvad sker der, når du indsender</p>
+      <div class="space-y-4 mb-8">
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black text-white" style="background:#FF6200;">1</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Vi gennemgår din virksomhed og region</div>
+            <div class="text-gray-500 text-xs mt-0.5">Vi kigger på dit område, din nuværende opsætning og hvilke erhvervsmål der giver mening for dig</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black text-white" style="background:#FF6200;">2</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Vi optager din personlige Loom-video</div>
+            <div class="text-gray-500 text-xs mt-0.5">En 5-minutters gennemgang af præcis, hvordan vi ville køre dette system for netop din virksomhed</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black text-white" style="background:#FF6200;">3</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Din analyse lander i din indbakke inden for 24 timer</div>
+            <div class="text-gray-500 text-xs mt-0.5">Du ser den, stiller spørgsmål og beslutter, om du vil gå videre. Nul pres.</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSc6MGglDlghLkUXQLG9yy1JCVv859yqtMRNYiiT2f-I9OHcSg/viewform?usp=dialog" target="_blank" rel="noopener" class="btn-primary w-full py-4 rounded-xl text-base font-bold flex items-center justify-center gap-2.5" style="text-decoration:none;">
+        Få min gratis Loom Audit
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4L13 8L9 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="text-xs text-gray-500 text-center mt-3">100% gratis · Ingen forpligtelse · Leveret inden for 24 timer</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-500">
+      <span class="flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#4ade80" stroke-width="1.2"/><path d="M3.5 6L5.2 7.7L8.5 4.5" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Intet salgsmøde</span>
+      <span class="flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#4ade80" stroke-width="1.2"/><path d="M3.5 6L5.2 7.7L8.5 4.5" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Personlig. Lavet til din virksomhed</span>
+      <span class="flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#4ade80" stroke-width="1.2"/><path d="M3.5 6L5.2 7.7L8.5 4.5" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>I din indbakke inden for 24 timer</span>
+      <span class="flex items-center gap-1.5"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#4ade80" stroke-width="1.2"/><path d="M3.5 6L5.2 7.7L8.5 4.5" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Helt gratis</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background:#F8F9FA; border-top:1px solid #e5e7eb;">
+
+  <!-- Hoved-grid -->
+  <div class="max-w-5xl mx-auto px-5 pt-14 pb-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      <!-- Kolonne 1: Brand -->
+      <div>
+        <a href="#" class="inline-block mb-4">
+          <img src="Roofnord%20(9).png" alt="Roofnord" style="height:36px; width:auto; display:block;">
+        </a>
+        <p class="text-sm text-gray-500 leading-relaxed mb-6">Professionelt outbound email-system for rengøringsvirksomheder i Jylland. Done-for-you prospektering og møde-booking fra Ikast.</p>
+        <a href="https://x.com/ken_roofnord" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 transition-colors" style="text-decoration:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#111"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span class="text-sm font-semibold text-gray-800">@ken_roofnord</span>
+        </a>
+      </div>
+
+      <!-- Kolonne 2: Navigation -->
+      <div>
+        <div class="text-xs font-black uppercase tracking-widest mb-5" style="color:#0A2540;">Navigation</div>
+        <ul class="space-y-3">
+          <li><a href="#how-it-works" class="text-sm text-gray-500 hover:text-gray-900 transition-colors flex items-center gap-2.5" style="text-decoration:none;"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#FF6200;"></span>Processen</a></li>
+          <li><a href="#different" class="text-sm text-gray-500 hover:text-gray-900 transition-colors flex items-center gap-2.5" style="text-decoration:none;"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#FF6200;"></span>Om os</a></li>
+          <li><a href="#how-it-works" class="text-sm text-gray-500 hover:text-gray-900 transition-colors flex items-center gap-2.5" style="text-decoration:none;"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#FF6200;"></span>Tidslinje</a></li>
+          <li><a href="#contact" class="text-sm text-gray-500 hover:text-gray-900 transition-colors flex items-center gap-2.5" style="text-decoration:none;"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#FF6200;"></span>Pris</a></li>
+          <li><a href="#contact" class="text-sm text-gray-500 hover:text-gray-900 transition-colors flex items-center gap-2.5" style="text-decoration:none;"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#FF6200;"></span>Book opkald</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolonne 3: Kontakt -->
+      <div>
+        <div class="text-xs font-black uppercase tracking-widest mb-5" style="color:#0A2540;">Kontakt</div>
+        <div class="space-y-4">
+          <a href="tel:+4527134180" class="flex items-center gap-3 group" style="text-decoration:none;">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-white border border-gray-200 group-hover:border-orange-300 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-5.99-5.99 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#FF6200" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-gray-400 mb-0.5">Telefon</div>
+              <div class="text-sm font-bold text-gray-900">+45 27 13 41 80</div>
+            </div>
+          </a>
+          <a href="mailto:ken@roofnord.com" class="flex items-center gap-3 group" style="text-decoration:none;">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-white border border-gray-200 group-hover:border-orange-300 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#FF6200" stroke-width="1.5"/><path d="M2 7l10 7 10-7" stroke="#FF6200" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-gray-400 mb-0.5">Email</div>
+              <div class="text-sm font-bold text-gray-900">ken@roofnord.com</div>
+            </div>
+          </a>
+          <a href="https://www.roofnord.com" target="_blank" rel="noopener" class="flex items-center gap-3 group" style="text-decoration:none;">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-white border border-gray-200 group-hover:border-orange-300 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#FF6200" stroke-width="1.5"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#FF6200" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-gray-400 mb-0.5">Website</div>
+              <div class="text-sm font-bold text-gray-900">www.roofnord.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolonne 4: Adresse + CTA -->
+      <div>
+        <div class="text-xs font-black uppercase tracking-widest mb-5" style="color:#0A2540;">Adresse</div>
+        <div class="flex items-start gap-3 mb-7">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-white border border-gray-200">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z" stroke="#FF6200" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="#FF6200" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 mb-1">Kontoradresse</div>
+            <div class="text-sm font-bold text-gray-900 leading-snug">Stadion Alle 57, 1.tv</div>
+            <div class="text-sm font-bold text-gray-900 leading-snug">7430 Ikast</div>
+            <div class="text-sm text-gray-500 mt-0.5">Midtjylland, Danmark</div>
+          </div>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc6MGglDlghLkUXQLG9yy1JCVv859yqtMRNYiiT2f-I9OHcSg/viewform?usp=dialog" target="_blank" rel="noopener" class="btn-primary w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2" style="text-decoration:none;">
+          Få gratis Loom Audit
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bundlinje -->
+  <div style="border-top:1px solid #e5e7eb;">
+    <div class="max-w-5xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-xs text-gray-400">© 2026 roofnord. · Alle rettigheder forbeholdes</p>
+      <div class="flex items-center gap-2 text-xs text-gray-500">
+        <span class="w-2 h-2 rounded-full flex-shrink-0" style="background:#4ade80;"></span>
+        Alle 5 regioner ledige
+      </div>
+      <div class="flex items-center gap-5 text-xs text-gray-400">
+        <a href="#" class="hover:text-gray-700 transition-colors" style="text-decoration:none;">Privatlivspolitik</a>
+        <a href="#" class="hover:text-gray-700 transition-colors" style="text-decoration:none;">Vilkår</a>
+        <a href="#" class="hover:text-gray-700 transition-colors" style="text-decoration:none;">Cookies</a>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+<script>
+  /* Nav scroll */
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 50 ? 'rgba(255,255,255,0.96)' : 'rgba(255,255,255,0.92)';
+  }, { passive: true });
+
+  /* Mobilmenu */
+  document.getElementById('menu-open').addEventListener('click', () => document.getElementById('mobile-menu').classList.add('open'));
+  document.getElementById('menu-close').addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+  document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open')));
+
+  /* Fade-in ved scroll */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
